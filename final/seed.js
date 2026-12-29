@@ -1,46 +1,117 @@
 require('dotenv').config();
+
 const mongoose = require('mongoose');
-const bcrypt = require('bcryptjs');
-const User = require('./models/User');
-const Category = require('./models/Category');
 const Product = require('./models/Product');
-const Order = require('./models/Order');
+
+const products = [
+  {
+    name: 'Roadhouse Moto',
+    price: 28900,
+    category: 'Moto',
+    description: 'A road-ready silhouette with a close fit, sturdy hardware and a soft, lived-in finish.',
+    stock: 12
+  },
+  {
+    name: 'Switchback Racer',
+    price: 31900,
+    category: 'Racer',
+    description: 'A clean racer-inspired jacket with a low-profile collar and comfortable everyday cut.',
+    stock: 8
+  },
+  {
+    name: 'Old Town Classic',
+    price: 25900,
+    category: 'Classic',
+    description: 'A familiar button-front shape with considered details for seasons of regular wear.',
+    stock: 10
+  },
+  {
+    name: 'Nightshift Moto',
+    price: 29900,
+    category: 'Moto',
+    description: 'An easy layer with an offset zip, practical pockets and a little after-dark attitude.',
+    stock: 6
+  },
+  {
+    name: 'Westbound Cafe Racer',
+    price: 33500,
+    category: 'Racer',
+    description: 'Streamlined panels and a comfortable shoulder make this a natural daily companion.',
+    stock: 9
+  },
+  {
+    name: 'Heritage Flight',
+    price: 34900,
+    category: 'Classic',
+    description: 'A relaxed, archival-inspired jacket with ribbed cuffs and a warm, versatile lining.',
+    stock: 5
+  },
+  {
+    name: 'Ironwood Double Rider',
+    price: 38900,
+    category: 'Moto',
+    description: 'A confident double-rider profile finished with polished zips and reinforced seams.',
+    stock: 4
+  },
+  {
+    name: 'Cinder Track',
+    price: 30500,
+    category: 'Racer',
+    description: 'A pared-back track jacket with a neat stand collar and a flexible, easy-wearing fit.',
+    stock: 7
+  },
+  {
+    name: 'Market Street Blazer',
+    price: 36900,
+    category: 'Classic',
+    description: 'A tailored leather layer that pairs a clean front with subtle, useful pocketing.',
+    stock: 3
+  },
+  {
+    name: 'Blacktop Moto',
+    price: 31500,
+    category: 'Moto',
+    description: 'A versatile moto jacket with an adjustable waist and hardware made for everyday use.',
+    stock: 0
+  },
+  {
+    name: 'Northline Racer',
+    price: 32900,
+    category: 'Racer',
+    description: 'A quiet, streamlined design with a smooth zip front and an unrestrictive cut.',
+    stock: 1
+  },
+  {
+    name: 'Foundry Work Jacket',
+    price: 27900,
+    category: 'Classic',
+    description: 'A practical workwear shape with generous pockets and a soft finish that wears in well.',
+    stock: 11
+  }
+].map((product) => ({
+  ...product,
+  image: '/images/jacket-placeholder.svg'
+}));
 
 async function seed() {
-  if (process.env.SEED_CONFIRM !== 'YES') {
-    console.error('DESTRUCTIVE OPERATION BLOCKED: this seed clears existing users, categories, products, and orders in the configured database.');
-    console.error('Review MONGODB_URI and make a backup. To proceed intentionally, run with SEED_CONFIRM=YES.');
-    process.exitCode = 1;
-    return;
+  if (!process.env.MONGO_URI) {
+    throw new Error('MONGO_URI is required. Copy .env.example to .env and configure it.');
   }
 
-  await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/leather_jacket_store');
-  console.warn(`WARNING: clearing users, categories, products and orders from database "${mongoose.connection.name}".`);
-  await Promise.all([User.deleteMany({}), Category.deleteMany({}), Product.deleteMany({}), Order.deleteMany({})]);
-
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@leatherstore.local';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'ChangeMe123!';
-  const categories = await Category.insertMany([
-    { name: 'Moto', slug: 'moto', description: 'Confident lines with a road-ready edge.' },
-    { name: 'Racer', slug: 'racer', description: 'Clean silhouettes with a streamlined feel.' },
-    { name: 'Classic', slug: 'classic', description: 'Everyday shapes with timeless character.' }
-  ]);
-  const image = '/images/jacket-placeholder.svg';
-  await Product.insertMany([
-    { name: 'The Roadhouse Moto', slug: 'roadhouse-moto', description: 'A classic moto silhouette with an easy, lived-in attitude. Designed as a versatile layer for cool evenings and open roads.', price: 289, category: categories[0]._id, image, featured: true, stock: 12 },
-    { name: 'The Switchback Racer', slug: 'switchback-racer', description: 'A clean racer-inspired jacket with understated details and a comfortable everyday fit.', price: 319, category: categories[1]._id, image, featured: true, stock: 8 },
-    { name: 'The Old Town Classic', slug: 'old-town-classic', description: 'A familiar shape with considered details, made to feel right season after season.', price: 259, category: categories[2]._id, image, featured: true, stock: 10 },
-    { name: 'The Nightshift Moto', slug: 'nightshift-moto', description: 'A little attitude, a lot of versatility. An everyday moto jacket that wears in beautifully.', price: 299, category: categories[0]._id, image, featured: true, stock: 6 }
-  ]);
-  await User.create([
-    { name: 'Store Admin', email: adminEmail, passwordHash: await bcrypt.hash(adminPassword, 12), role: 'admin' },
-    { name: 'Demo Customer', email: 'customer@leatherstore.local', passwordHash: await bcrypt.hash('Customer123!', 12), role: 'customer' }
-  ]);
-  console.log('Seed complete.');
-  console.log(`Admin: ${adminEmail} (password is configured with ADMIN_PASSWORD)`);
-  console.log('Customer: customer@leatherstore.local / Customer123!');
+  await mongoose.connect(process.env.MONGO_URI);
+  console.log('Connected to MongoDB');
+  await Product.deleteMany({});
+  await Product.insertMany(products);
+  console.log(`Seed complete: inserted ${products.length} products.`);
 }
 
 seed()
-  .catch((error) => { console.error(error); process.exitCode = 1; })
-  .finally(async () => { if (mongoose.connection.readyState) await mongoose.disconnect(); });
+  .catch((error) => {
+    console.error(`Seed failed: ${error.message}`);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    if (mongoose.connection.readyState) {
+      await mongoose.disconnect();
+    }
+  });

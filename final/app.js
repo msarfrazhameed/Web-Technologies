@@ -3,6 +3,7 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const storeRoutes = require('./routes/store');
+const connectDatabase = require('./config/database');
 
 const app = express();
 
@@ -18,6 +19,11 @@ app.use((req, res, next) => {
 app.use('/', storeRoutes);
 
 const port = process.env.PORT || 3000;
-app.listen(port, () => {
-  console.log(`Hide & Heritage is running at http://localhost:${port}`);
-});
+connectDatabase()
+  .then(() => app.listen(port, () => {
+    console.log(`Hide & Heritage is running at http://localhost:${port}`);
+  }))
+  .catch((error) => {
+    console.error(`Could not connect to MongoDB: ${error.message}`);
+    process.exit(1);
+  });

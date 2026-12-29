@@ -1,19 +1,16 @@
 const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema({
-  name: { type: String, required: true, trim: true, maxlength: 120 },
-  slug: { type: String, required: true, trim: true, unique: true, lowercase: true },
-  description: { type: String, required: true, trim: true, maxlength: 3000 },
+  name: { type: String, required: true, trim: true },
   price: { type: Number, required: true, min: 0 },
-  category: { type: mongoose.Schema.Types.ObjectId, ref: 'Category', required: true },
-  image: {
+  category: {
     type: String,
-    default: '/images/jacket-placeholder.svg',
-    match: [/^\/(images|uploads)\/[A-Za-z0-9._/-]+$/, 'Image must be a local path under /images or /uploads.']
+    required: true,
+    enum: ['Moto', 'Racer', 'Classic']
   },
-  featured: { type: Boolean, default: false },
-  stock: { type: Number, min: 0, default: 10 },
-  active: { type: Boolean, default: true }
+  image: { type: String, default: '/images/jacket-placeholder.svg' },
+  description: { type: String, default: '' },
+  stock: { type: Number, min: 0, default: 10 }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Product', productSchema);

@@ -1,9 +1,11 @@
 const mongoose = require('mongoose');
 
 async function connectDatabase() {
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/leather_jacket_store';
-  await mongoose.connect(uri);
-  console.log(`Connected to MongoDB database "${mongoose.connection.name}"`);
+  if (!process.env.MONGO_URI) {
+    throw new Error('MONGO_URI is required. Copy .env.example to .env and configure it.');
+  }
+  await mongoose.connect(process.env.MONGO_URI);
+  console.log('Connected to MongoDB');
 }
 
 module.exports = connectDatabase;
