@@ -38,7 +38,7 @@ router.get('/', asyncRoute(async (req, res) => {
     req.session.cart = cart.filter((entry) => productsById.has(entry.productId));
     const message = 'A product deleted from the catalog was removed from your cart.';
     req.flash('error', message);
-    res.locals.flash.error.push(...req.flash('error'));
+    res.locals.flash.error.unshift(...req.flash('error'));
   }
   const items = cart.flatMap((entry) => {
     const product = productsById.get(entry.productId);

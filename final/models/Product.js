@@ -8,7 +8,7 @@ const productSchema = new mongoose.Schema({
     required: true,
     enum: ['Moto', 'Racer', 'Classic']
   },
-  image: { type: String, default: '/images/jacket-placeholder.svg' },
+  image: { type: String, default: '/images/leather_jacket.jpg' },
   description: { type: String, default: '' },
   stock: { type: Number, min: 0, default: 10 }
 }, { timestamps: true });

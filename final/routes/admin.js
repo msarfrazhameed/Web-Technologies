@@ -41,7 +41,7 @@ router.post('/products', upload.single('image'), asyncRoute(async (req, res) => 
     name: name.trim(), slug: `${slugify(name)}-${Date.now().toString().slice(-5)}`,
     description: description.trim(), price: Number(price), category,
     stock: Math.max(0, Number(req.body.stock) || 0), featured: req.body.featured === 'on',
-    image: req.file ? `/uploads/${req.file.filename}` : '/images/jacket-placeholder.svg'
+    image: req.file ? `/uploads/${req.file.filename}` : '/images/leather_jacket.jpg'
   });
   res.redirect('/admin/products');
 }));

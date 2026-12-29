@@ -13,7 +13,7 @@
     <% } else { %>
       <% items.forEach(({ product, qty, lineTotal, maxQuantity }) => { %>
         <article class="cart-item">
-          <img src="<%= product.image || '/images/jacket-placeholder.svg' %>" alt="<%= product.name %>">
+          <img src="<%= product.image || '/images/leather_jacket.jpg' %>" alt="<%= product.name %>">
           <div class="cart-item-details">
             <p class="eyebrow"><%= product.category %></p>
             <h2><%= product.name %></h2>

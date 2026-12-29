@@ -17,9 +17,9 @@
   </nav>
 </header>
 <main>
-  <% if (flash?.success?.length) { %>
-    <div class="notice" role="status"><%= flash.success[0] %></div>
-  <% } %>
-  <% if (flash?.error?.length) { %>
-    <div class="notice notice-error" role="alert"><%= flash.error[0] %></div>
-  <% } %>
+  <% flash?.success?.forEach((message) => { %>
+    <div class="notice" role="status"><%= message %></div>
+  <% }) %>
+  <% flash?.error?.forEach((message) => { %>
+    <div class="notice notice-error" role="alert"><%= message %></div>
+  <% }) %>

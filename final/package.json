@@ -4,6 +4,9 @@
   "private": true,
   "description": "Hide & Heritage leather jacket store built with Express, EJS and MongoDB",
   "main": "app.js",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "start": "node app.js",
     "seed": "node seed.js"

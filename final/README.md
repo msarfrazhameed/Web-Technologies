@@ -8,7 +8,7 @@ This project keeps the existing Hide & Heritage leather-store look and serves it
 
 ## Run locally
 
-Requirements: Node.js 18+ and a running MongoDB server.
+Requirements: Node.js 20.19.0 or newer and a running MongoDB server.
 
 1. Copy `.env.example` to `.env`.
 2. Set `MONGO_URI` to your MongoDB connection string and replace `SESSION_SECRET` with a long, unique secret. `PORT` is optional and defaults to `3000`.
@@ -60,9 +60,15 @@ The last two digits of the registration number give `N = 39`.
 - `package-lock.json`
 - `package.json`
 - `public/css/final.css`
+- `public/images/Lestherjacket_2.jpg`
+- `public/images/leather_jacket.jpg`
+- `public/images/leather_jacket_3.jpg`
+- `public/images/leather_jacket_4.jpg`
+- `FA24-BCS-139-final.pdf`
 - `routes/cart.js`
 - `routes/store.js`
 - `seed.js`
+- `server.js`
 - `views/cart.ejs`
 - `views/error.ejs`
 - `views/index.ejs`

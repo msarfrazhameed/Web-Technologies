@@ -89,9 +89,14 @@ const products = [
     description: 'A practical workwear shape with generous pockets and a soft finish that wears in well.',
     stock: 11
   }
-].map((product) => ({
+].map((product, index) => ({
   ...product,
-  image: '/images/jacket-placeholder.svg'
+  image: [
+    '/images/leather_jacket.jpg',
+    '/images/leather_jacket_3.jpg',
+    '/images/Lestherjacket_2.jpg',
+    '/images/leather_jacket_4.jpg'
+  ][index % 4]
 }));
 
 async function seed() {
