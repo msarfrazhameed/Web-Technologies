@@ -17,6 +17,19 @@ app.use((req, res, next) => {
   next();
 });
 app.use('/', storeRoutes);
+app.use((req, res) => {
+  res.status(404).render('not-found', {
+    title: 'Page not found',
+    message: 'Page not found'
+  });
+});
+app.use((error, req, res, next) => {
+  console.error(error);
+  if (res.headersSent) {
+    return next(error);
+  }
+  res.status(500).render('error', { title: 'Something went wrong' });
+});
 
 const port = process.env.PORT || 3000;
 connectDatabase()
