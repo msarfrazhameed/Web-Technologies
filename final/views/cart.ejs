@@ -1,10 +1,40 @@
 <%- include('partials/header', { title }) %>
-<section class="page-heading"><p class="eyebrow">Almost yours</p><h1>Your <em>bag.</em></h1></section>
+<section class="page-heading">
+  <p class="eyebrow">Almost yours</p>
+  <h1>Your <em>cart.</em></h1>
+</section>
 <section class="section cart-layout">
   <div class="cart-items">
-    <% if (!items.length) { %><p class="empty-state">Your bag is taking a breather. <a href="/shop">Explore the collection</a>.</p><% } %>
-    <% items.forEach(({ product, quantity }) => { %><article class="cart-item"><img src="<%= product.image %>" alt=""><div><p class="eyebrow"><%= product.category?.name || 'Leather goods' %></p><h2><%= product.name %></h2><p>$<%= Number(product.price).toFixed(2) %> × <%= quantity %></p></div><form action="/cart/<%= product.id %>/remove" method="post"><button class="text-link" type="submit">Remove</button></form></article><% }) %>
+    <% if (!items.length) { %>
+      <div class="empty-cart">
+        <p class="empty-state">Your cart is empty</p>
+        <a class="button button-dark" href="/">Continue shopping</a>
+      </div>
+    <% } else { %>
+      <% items.forEach(({ product, qty, lineTotal }) => { %>
+        <article class="cart-item">
+          <img src="<%= product.image || '/images/jacket-placeholder.svg' %>" alt="<%= product.name %>">
+          <div class="cart-item-details">
+            <p class="eyebrow"><%= product.category %></p>
+            <h2><%= product.name %></h2>
+            <p>Rs. <%= Number(product.price).toFixed(2) %> each · Quantity: <%= qty %></p>
+          </div>
+          <strong class="cart-line-total">Rs. <%= Number(lineTotal).toFixed(2) %></strong>
+        </article>
+      <% }) %>
+    <% } %>
   </div>
-  <% if (items.length) { %><aside class="checkout-card"><h2>Order summary</h2><p class="summary-line"><span>Subtotal</span><strong>$<%= total.toFixed(2) %></strong></p><p class="muted">Shipping and payment can be arranged after order confirmation. No online payment is collected.</p><form class="stack-form" action="/checkout" method="post"><label>Delivery address<textarea name="shippingAddress" rows="3" required maxlength="500" placeholder="Street, city, postal code"></textarea></label><button class="button button-dark" type="submit">Place order</button></form></aside><% } %>
+  <% if (items.length) { %>
+    <aside class="checkout-card" aria-label="Order summary">
+      <h2>Order summary</h2>
+      <p class="summary-line"><span>Subtotal</span><strong>Rs. <%= subtotal.toFixed(2) %></strong></p>
+      <p class="summary-line"><span>Shipping</span><strong><%= isFreeShipping ? 'Free' : `Rs. ${shipping.toFixed(2)}` %></strong></p>
+      <% if (!isFreeShipping) { %>
+        <p class="shipping-prompt">Add Rs. <%= amountToFreeShipping.toFixed(2) %> more for free shipping</p>
+      <% } %>
+      <p class="summary-line summary-total"><span>Total</span><strong>Rs. <%= grandTotal.toFixed(2) %></strong></p>
+      <a class="button button-dark continue-link" href="/">Continue shopping</a>
+    </aside>
+  <% } %>
 </section>
 <%- include('partials/footer') %>

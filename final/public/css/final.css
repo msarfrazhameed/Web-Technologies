@@ -8,9 +8,16 @@
 .site-header nav a,.text-link{min-height:44px;display:inline-flex;align-items:center}
 .product-name:hover,.text-link:hover{color:var(--clay)}
 .detail-image img{display:block}
+.cart-item-details h2{font:20px var(--serif);margin:2px 0}
+.cart-line-total{font-size:13px;white-space:nowrap}
+.shipping-prompt{margin:12px 0;color:#46563d;font-size:12px}
+.summary-total{font-size:16px;border-bottom:0}
+.continue-link{width:100%;margin-top:16px}
+.empty-cart{display:grid;justify-items:start;gap:20px}
 @media(max-width:520px){
   .card-add-form button{width:100%;justify-content:center}
   .empty-state{min-height:120px}
+  .cart-line-total{grid-column:2}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}

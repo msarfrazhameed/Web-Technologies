@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
-const { Q } = require('../config/lab');
+const { Q, T, SHIPPING_COST } = require('../config/lab');
 
 const router = express.Router();
 const asyncRoute = (handler) => (req, res, next) => {
@@ -19,6 +19,35 @@ function getRequestedQuantity(value) {
   const quantity = Number(value);
   return Number.isSafeInteger(quantity) ? quantity : null;
 }
+
+router.get('/', asyncRoute(async (req, res) => {
+  const cart = Array.isArray(req.session.cart) ? req.session.cart : [];
+  const productIds = cart.map((item) => item.productId);
+  const products = await Product.find({ _id: { $in: productIds } });
+  const productsById = new Map(products.map((product) => [product.id, product]));
+  const items = cart.flatMap((entry) => {
+    const product = productsById.get(entry.productId);
+    return product ? [{
+      product,
+      qty: entry.qty,
+      lineTotal: product.price * entry.qty
+    }] : [];
+  });
+  const subtotal = items.reduce((total, item) => total + item.lineTotal, 0);
+  const isFreeShipping = subtotal >= T;
+  const shipping = isFreeShipping ? 0 : SHIPPING_COST;
+  const grandTotal = subtotal + shipping;
+
+  res.render('cart', {
+    title: 'Your cart',
+    items,
+    subtotal,
+    shipping,
+    grandTotal,
+    isFreeShipping,
+    amountToFreeShipping: Math.max(0, T - subtotal)
+  });
+}));
 
 router.post('/add/:id', asyncRoute(async (req, res) => {
   const productUrl = `/products/${req.params.id}`;
