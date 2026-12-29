@@ -1,0 +1,7 @@
+node_modules/
+services/admin/node_modules/
+services/admin/dist/
+.env
+public/uploads/*
+!public/uploads/.gitkeep
+npm-debug.log*

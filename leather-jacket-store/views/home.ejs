@@ -1,0 +1,29 @@
+<%- include('partials/header', { title }) %>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow light">A little less ordinary</p>
+    <h1>Leather,<br>made for the<br><em>long way.</em></h1>
+    <p>Honest materials. Timeless shapes. Jackets that gather stories with every wear.</p>
+    <a class="button button-light" href="/shop">Find your jacket <span>↗</span></a>
+  </div>
+  <div class="hero-art" aria-label="Leather jacket illustration placeholder">
+    <div class="hero-orbit"></div><img src="/images/jacket-placeholder.svg" alt="Leather jacket illustration placeholder">
+    <span class="hero-note">BUILT TO<br>OUTLAST TRENDS</span>
+  </div>
+</section>
+<section class="section intro-row" id="story">
+  <div><p class="eyebrow">The Hide & Heritage way</p><h2>Good leather<br>gets better with time.</h2></div>
+  <p>We keep things simple: thoughtful details, a comfortable fit and pieces you’ll reach for year after year. Browse the collection and find the one that feels like yours.</p>
+</section>
+<section class="section">
+  <div class="section-heading"><div><p class="eyebrow">Made to move with you</p><h2>Featured pieces</h2></div><a class="text-link" href="/shop">Shop all jackets ↗</a></div>
+  <div class="product-grid">
+    <% if (!featured.length) { %><p class="empty-state">Our first jackets are being prepared. Check back soon.</p><% } %>
+    <% featured.forEach((product) => { %><%- include('partials/product-card', { product }) %><% }) %>
+  </div>
+</section>
+<section class="category-strip section">
+  <p class="eyebrow">Find your fit</p>
+  <% categories.forEach((category) => { %><a href="/shop?category=<%= category.slug %>"><%= category.name %><span>↗</span></a><% }) %>
+</section>
+<%- include('partials/footer') %>

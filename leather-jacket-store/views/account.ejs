@@ -1,0 +1,14 @@
+<%- include('partials/header', { title }) %>
+<section class="form-page">
+  <p class="eyebrow">Your Hide & Heritage account</p>
+  <h1><%= mode === 'register' ? 'Make yourself at home.' : 'Welcome back.' %></h1>
+  <% if (error) { %><p class="form-error"><%= error %></p><% } %>
+  <form class="stack-form" method="post" action="<%= mode === 'register' ? '/register' : '/login' %>">
+    <% if (mode === 'register') { %><label>Your name<input name="name" required maxlength="80" autocomplete="name"></label><% } %>
+    <label>Email address<input name="email" type="email" required autocomplete="email"></label>
+    <label>Password<input name="password" type="password" required minlength="8" autocomplete="<%= mode === 'register' ? 'new-password' : 'current-password' %>"></label>
+    <button class="button button-dark" type="submit"><%= mode === 'register' ? 'Create account' : 'Sign in' %></button>
+  </form>
+  <p class="form-switch"><%= mode === 'register' ? 'Already have an account?' : 'New around here?' %> <a href="<%= mode === 'register' ? '/login' : '/register' %>"><%= mode === 'register' ? 'Sign in' : 'Create an account' %></a></p>
+</section>
+<%- include('partials/footer') %>

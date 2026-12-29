@@ -1,0 +1,6 @@
+<%- include('partials/top', { title }) %>
+<p class="admin-eyebrow">ORGANIZE THE RANGE</p><h1>Categories</h1><p class="admin-subtitle">Keep the collection easy to browse.</p>
+<% if (error) { %><p class="admin-error"><%= error %></p><% } %>
+<section class="admin-panel"><h2>Add a category</h2><form class="admin-form category-form" method="post" action="/admin/categories"><label>Category name<input name="name" maxlength="60" required></label><label>Description<input name="description" maxlength="240"></label><button class="admin-button" type="submit">Add category</button></form></section>
+<section class="admin-panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Slug</th><th>Description</th><th></th></tr></thead><tbody><% categories.forEach((category) => { %><tr><td><%= category.name %></td><td><%= category.slug %></td><td><%= category.description || '—' %></td><td><a class="table-action" href="/admin/categories/<%= category.id %>/edit">Edit</a> <form action="/admin/categories/<%= category.id %>/delete" method="post" onsubmit="return confirm('Delete this category? Categories with products cannot be deleted.')"><button class="table-action danger" type="submit">Delete</button></form></td></tr><% }) %></tbody></table></div></section>
+<%- include('partials/bottom') %>

@@ -1,0 +1,11 @@
+<article class="product-card">
+  <a class="product-image" href="/products/<%= product.slug %>">
+    <img src="<%= product.image || '/images/jacket-placeholder.svg' %>" alt="<%= product.name %>" loading="lazy">
+    <% if (product.featured) { %><span class="product-tag">Staff pick</span><% } %>
+  </a>
+  <div class="product-copy">
+    <p class="eyebrow"><%= product.category?.name || 'Leather goods' %></p>
+    <a class="product-name" href="/products/<%= product.slug %>"><%= product.name %></a>
+    <span class="price">$<%= Number(product.price).toFixed(2) %></span>
+  </div>
+</article>

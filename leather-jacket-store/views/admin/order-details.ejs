@@ -1,0 +1,6 @@
+<%- include('partials/top', { title }) %>
+<p class="admin-eyebrow">CUSTOMER ACTIVITY</p><h1>Order #<%= order.id.slice(-6).toUpperCase() %></h1><p class="admin-subtitle">Placed <%= new Date(order.createdAt).toLocaleString() %></p>
+<section class="admin-panel"><h2>Customer</h2><p><%= order.customer?.name || 'Customer' %> · <%= order.customer?.email || '' %></p><p><strong>Delivery address:</strong> <%= order.shippingAddress %></p><p><strong>Status:</strong> <span class="status"><%= order.status %></span></p></section>
+<section class="admin-panel"><h2>Items</h2><div class="table-wrap"><table><thead><tr><th>Jacket</th><th>Price each</th><th>Quantity</th><th>Line total</th></tr></thead><tbody><% order.items.forEach((item) => { %><tr><td><%= item.name %></td><td>$<%= item.price.toFixed(2) %></td><td><%= item.quantity %></td><td>$<%= (item.price * item.quantity).toFixed(2) %></td></tr><% }) %><tr><th colspan="3">Order total</th><th>$<%= order.total.toFixed(2) %></th></tr></tbody></table></div></section>
+<a href="/admin/orders">← Back to orders</a>
+<%- include('partials/bottom') %>
