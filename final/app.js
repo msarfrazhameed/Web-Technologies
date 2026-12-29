@@ -7,6 +7,7 @@ const connectFlash = require('connect-flash');
 const storeRoutes = require('./routes/store');
 const cartRoutes = require('./routes/cart');
 const cartAndFlash = require('./middleware/cartAndFlash');
+const requestLogger = require('./middleware/requestLogger');
 const connectDatabase = require('./config/database');
 
 const app = express();
@@ -19,6 +20,7 @@ if (!process.env.SESSION_SECRET) {
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: false }));
+app.use(requestLogger);
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(session({
   secret: process.env.SESSION_SECRET,

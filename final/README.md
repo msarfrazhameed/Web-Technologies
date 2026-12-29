@@ -1,94 +1,77 @@
-# Hide & Heritage — Leather Jacket Store
+# Hide & Heritage — Web Technologies Lab Final
 
-A small, beginner-friendly store built with Node.js, Express, MongoDB/Mongoose and EJS. The customer storefront and server-rendered admin share the backend; a separate React/Vite admin uses its JWT REST API. Product imagery defaults to a locally stored SVG placeholder. There are no runtime image-host dependencies, payment gateway, Azure services, or mobile app.
+**Student name:** Fa24-BCS-139_Final  
+**Registration number:** FA24-BCS-139  
+**N:** 39 · **P:** 12 products · **Q:** 7 units per product · **T:** Rs. 3,900 free-shipping threshold
 
-## Requirements
+This project keeps the existing Hide & Heritage leather-store look and serves it with Express, EJS, MongoDB, and Mongoose. Product data and cart state are handled on the server. No React or client-side rendering framework is used.
 
-- Node.js 18 or newer and npm
-- A local MongoDB server (default: `mongodb://127.0.0.1:27017/leather_jacket_store`)
+## Run locally
 
-The database name is intentionally separate from the existing `web-app` project.
+Requirements: Node.js 18+ and a running MongoDB server.
 
-## Setup
+1. Copy `.env.example` to `.env`.
+2. Set `MONGO_URI` to your MongoDB connection string and replace `SESSION_SECRET` with a long, unique secret. `PORT` is optional and defaults to `3000`.
+3. From this folder, run:
 
-1. Start MongoDB.
-2. Copy `.env.example` to `.env`; set long, unique `SESSION_SECRET` and `JWT_SECRET` values and adjust `MONGODB_URI`, `PORT`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
-3. Install server dependencies from this project folder:
-
-   ```bash
+   ```sh
    npm install
+   npm run seed
+   npm start
    ```
 
-4. Seed sample categories, jacket products, and demo users (see the destructive warning below).
-5. Start the Express server:
+4. Open `http://localhost:3000`.
 
-   ```bash
-   npm run dev
-   ```
+The seed command replaces the products collection in the database named by `MONGO_URI` with exactly 12 sample jackets. It does not delete other collections. Run it again at any time to restore the sample catalog.
 
-   Open `http://localhost:3000`. The storefront, EJS admin, and API are served by this process.
+## Routes
 
-6. In another terminal, install and run the React admin:
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/` | Show all products from MongoDB, or the empty-catalog message. |
+| GET | `/products/:id` | Show a product by MongoDB ID; invalid or missing IDs return a styled 404. |
+| GET | `/cart` | Show session cart items, totals, shipping, and free-shipping progress. |
+| POST | `/cart/add/:id` | Add a product after validating availability and the per-product limits. |
+| POST | `/cart/update/:id` | Change a cart quantity or remove it when quantity is zero or less. |
+| POST | `/cart/remove/:id` | Remove one product from the session cart. |
+| POST | `/cart/clear` | Empty the session cart. |
+| GET | any other path | Show the shared styled 404 page. |
 
-   ```bash
-   npm run admin:install
-   npm run admin:dev
-   ```
+Static CSS and images are served from `public/`.
 
-   Open the Vite URL shown (normally `http://localhost:5173`). To change the API URL, copy `services/admin/.env.example` to `services/admin/.env`, edit `VITE_API_URL`, and restart Vite.
+## Personal limits
 
-## Seed data warning — read before running
+The last two digits of the registration number give `N = 39`.
 
-**The seed script permanently deletes all existing users, categories, products, and orders in the database named by `MONGODB_URI`. Back up important data and verify the database name first.** It refuses to run unless explicitly confirmed.
+- `P = (N mod 5) + 8 = 12` seeded products.
+- `Q = (N mod 5) + 3 = 7` maximum units of one product in a cart.
+- `T = N × 100 = Rs. 3,900` subtotal for free shipping; shipping below T is Rs. 200.
 
-PowerShell:
+## Files changed for the lab
 
-```powershell
-$env:SEED_CONFIRM = "YES"; npm run seed; Remove-Item Env:SEED_CONFIRM
-```
+- `.env.example`
+- `README.md`
+- `app.js`
+- `config/database.js`
+- `config/lab.js`
+- `middleware/cartAndFlash.js`
+- `middleware/requestLogger.js`
+- `models/Product.js`
+- `package-lock.json`
+- `package.json`
+- `public/css/final.css`
+- `routes/cart.js`
+- `routes/store.js`
+- `seed.js`
+- `views/cart.ejs`
+- `views/error.ejs`
+- `views/index.ejs`
+- `views/not-found.ejs`
+- `views/partials/footer.ejs`
+- `views/partials/header.ejs`
+- `views/partials/product-card.ejs`
+- `views/product.ejs`
 
-macOS/Linux:
+## AI tools
 
-```bash
-SEED_CONFIRM=YES npm run seed
-```
-
-Default demo accounts after seeding:
-
-- Admin: `admin@leatherstore.local` / `ChangeMe123!` (or the `ADMIN_EMAIL` / `ADMIN_PASSWORD` values in `.env`)
-- Customer: `customer@leatherstore.local` / `Customer123!`
-
-Change the default admin password immediately. These credentials are for local development only.
-
-## Screens and features
-
-- Customer: featured home page, product catalogue, categories, product details, search, pagination, registration/login/logout, session cart, checkout/order placement, and order history.
-- EJS admin at `/admin`: dashboard, product create/list/delete/feature toggle and local image upload, category create/list/delete, order status updates, password change.
-- React admin: JWT login and protected views for dashboard, product/category CRUD, order status management, and password change.
-- REST API under `/api`: customer account/login/current-user, product/category listing/detail/filter/search/pagination, order placement and own-order history; admin login/password, dashboard, product/category/order administration.
-- Checkout records orders only; no payment details or payment processing are collected.
-
-Uploaded images are saved under `public/uploads/` and served locally. If no image is uploaded, the included `public/images/jacket-placeholder.svg` is shown. The React admin supports an existing local image path; use the EJS admin for file uploads.
-
-## Validation and production build
-
-```bash
-npm run admin:build
-npm start
-```
-
-The React build output is written to `services/admin/dist`. There is no configured lint script. The API health check is `GET http://localhost:3000/api/health`. MongoDB must be running for server startup, data-backed requests, and API smoke tests.
-
-## Main paths
-
-```text
-server.js                 Express app and session setup
-routes/store.js           EJS storefront, accounts, cart and checkout
-routes/admin.js           Session-protected EJS admin
-routes/api.js             JWT REST API
-models/                   Mongoose User, Category, Product and Order
-views/                    EJS templates
-public/                   CSS, local placeholder and uploaded images
-services/admin/           React/Vite JWT admin
-seed.js                   Explicitly-confirmed local sample data script
-```
+GitHub Copilot (Copilot SDK in VS Code). No other AI tools were used.
