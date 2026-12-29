@@ -11,17 +11,30 @@
         <a class="button button-dark" href="/">Continue shopping</a>
       </div>
     <% } else { %>
-      <% items.forEach(({ product, qty, lineTotal }) => { %>
+      <% items.forEach(({ product, qty, lineTotal, maxQuantity }) => { %>
         <article class="cart-item">
           <img src="<%= product.image || '/images/jacket-placeholder.svg' %>" alt="<%= product.name %>">
           <div class="cart-item-details">
             <p class="eyebrow"><%= product.category %></p>
             <h2><%= product.name %></h2>
-            <p>Rs. <%= Number(product.price).toFixed(2) %> each · Quantity: <%= qty %></p>
+            <p>Rs. <%= Number(product.price).toFixed(2) %> each</p>
           </div>
           <strong class="cart-line-total">Rs. <%= Number(lineTotal).toFixed(2) %></strong>
+          <div class="cart-item-actions">
+            <form action="/cart/update/<%= product.id %>" method="post" class="quantity-form">
+              <label for="quantity-<%= product.id %>">Quantity</label>
+              <input id="quantity-<%= product.id %>" name="quantity" type="number" min="0" max="<%= maxQuantity %>" value="<%= qty %>" required>
+              <button class="button button-dark" type="submit">Update</button>
+            </form>
+            <form action="/cart/remove/<%= product.id %>" method="post">
+              <button class="remove-button" type="submit">Remove</button>
+            </form>
+          </div>
         </article>
       <% }) %>
+      <form action="/cart/clear" method="post" class="clear-cart-form">
+        <button class="text-link" type="submit">Clear cart</button>
+      </form>
     <% } %>
   </div>
   <% if (items.length) { %>

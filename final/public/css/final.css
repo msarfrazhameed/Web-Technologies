@@ -14,10 +14,22 @@
 .summary-total{font-size:16px;border-bottom:0}
 .continue-link{width:100%;margin-top:16px}
 .empty-cart{display:grid;justify-items:start;gap:20px}
+.cart-item{grid-template-columns:100px minmax(0,1fr) auto;align-items:start}
+.cart-item-actions{grid-column:2/-1;display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+.quantity-form{display:flex;align-items:end;gap:8px}
+.quantity-form label{font-size:11px;font-weight:700}
+.quantity-form input{width:72px;padding:10px;border:1px solid var(--line);background:var(--white)}
+.quantity-form .button{min-height:42px;padding:9px 14px}
+.remove-button{min-height:42px;padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.remove-button:hover{border-color:var(--clay);color:var(--clay)}
+.clear-cart-form{padding-top:18px}
 @media(max-width:520px){
   .card-add-form button{width:100%;justify-content:center}
   .empty-state{min-height:120px}
   .cart-line-total{grid-column:2}
+  .cart-item{grid-template-columns:76px minmax(0,1fr)}
+  .cart-item-actions{gap:8px}
+  .quantity-form{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
