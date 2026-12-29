@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const Product = require('../models/Product');
+const { Q } = require('../config/lab');
 
 const router = express.Router();
 const asyncRoute = (handler) => (req, res, next) => {
@@ -28,7 +29,11 @@ router.get('/products/:id', asyncRoute(async (req, res) => {
     });
   }
 
-  res.render('product', { title: product.name, product });
+  res.render('product', {
+    title: product.name,
+    product,
+    maxQuantity: Math.min(Q, product.stock)
+  });
 }));
 
 module.exports = router;

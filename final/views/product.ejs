@@ -12,7 +12,8 @@
     <% if (product.stock > 0) { %>
       <form action="/cart/add/<%= product.id %>" method="post" class="add-form">
         <label for="quantity">Quantity</label>
-        <input id="quantity" name="quantity" type="number" min="1" max="<%= product.stock %>" value="1" required>
+        <input id="quantity" name="quantity" type="number" min="1" max="<%= maxQuantity %>" value="1" required>
+        <input type="hidden" name="returnTo" value="/products/<%= product.id %>">
         <button class="button button-dark" type="submit">Add to cart</button>
       </form>
     <% } %>

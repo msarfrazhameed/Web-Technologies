@@ -9,6 +9,7 @@
   </div>
   <form action="/cart/add/<%= product.id %>" method="post" class="card-add-form">
     <input type="hidden" name="quantity" value="1">
+    <input type="hidden" name="returnTo" value="/">
     <button class="text-link" type="submit">Add to cart</button>
   </form>
 </article>

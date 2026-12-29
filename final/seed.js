@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const mongoose = require('mongoose');
 const Product = require('./models/Product');
+const { P } = require('./config/lab');
 
 const products = [
   {
@@ -94,6 +95,9 @@ const products = [
 }));
 
 async function seed() {
+  if (products.length !== P) {
+    throw new Error(`Seed data must contain exactly ${P} products.`);
+  }
   if (!process.env.MONGO_URI) {
     throw new Error('MONGO_URI is required. Copy .env.example to .env and configure it.');
   }

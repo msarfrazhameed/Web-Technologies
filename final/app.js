@@ -2,21 +2,38 @@ require('dotenv').config();
 
 const path = require('path');
 const express = require('express');
+const session = require('express-session');
+const connectFlash = require('connect-flash');
 const storeRoutes = require('./routes/store');
+const cartRoutes = require('./routes/cart');
+const cartAndFlash = require('./middleware/cartAndFlash');
 const connectDatabase = require('./config/database');
 
 const app = express();
+
+if (!process.env.SESSION_SECRET) {
+  console.error('SESSION_SECRET is required. Copy .env.example to .env and configure it.');
+  process.exit(1);
+}
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
-app.use((req, res, next) => {
-  res.locals.cartCount = 0;
-  res.locals.flash = { success: [], error: [] };
-  next();
-});
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    maxAge: 60 * 60 * 1000
+  }
+}));
+app.use(connectFlash());
+app.use(cartAndFlash);
 app.use('/', storeRoutes);
+app.use('/cart', cartRoutes);
 app.use((req, res) => {
   res.status(404).render('not-found', {
     title: 'Page not found',
