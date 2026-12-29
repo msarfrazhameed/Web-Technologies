@@ -1,0 +1,17 @@
+:focus-visible{outline:3px solid #a56747;outline-offset:3px}
+.card-add-form{padding-top:10px}
+.card-add-form button{min-height:44px}
+.empty-state{min-height:140px;display:grid;place-items:center;border:1px solid var(--line);font:20px var(--serif)}
+.error-page{min-height:52vh}
+.error-page h1{font-size:clamp(34px,5vw,54px);margin-bottom:18px}
+.notice-error{background:#f5dfd8;color:#752d1a}
+.site-header nav a,.text-link{min-height:44px;display:inline-flex;align-items:center}
+.product-name:hover,.text-link:hover{color:var(--clay)}
+.detail-image img{display:block}
+@media(max-width:520px){
+  .card-add-form button{width:100%;justify-content:center}
+  .empty-state{min-height:120px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}

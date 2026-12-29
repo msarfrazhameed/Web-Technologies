@@ -3,22 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3eee6">
+  <meta name="theme-color" content="#f5f1ea">
   <title><%= title %> · Hide & Heritage</title>
   <link rel="stylesheet" href="/css/store.css">
+  <link rel="stylesheet" href="/css/final.css">
 </head>
 <body>
 <header class="site-header">
   <a class="wordmark" href="/">HIDE <span>&</span> HERITAGE</a>
   <nav aria-label="Main navigation">
-    <a href="/shop">Shop</a><a href="/#story">Our story</a>
-    <% if (currentUser) { %>
-      <a href="/account/orders">Orders</a>
-      <% if (currentUser.role === 'admin') { %><a href="/admin">Admin</a><% } %>
-      <form class="inline-form" action="/logout" method="post"><button class="nav-button" type="submit">Sign out</button></form>
-    <% } else { %><a href="/login">Sign in</a><% } %>
-    <a class="bag-link" href="/cart">Bag <span><%= cartCount %></span></a>
+    <a href="/">Collection</a>
+    <a class="bag-link" href="/cart" aria-label="Shopping cart, <%= cartCount || 0 %> items">Cart <span><%= cartCount || 0 %></span></a>
   </nav>
 </header>
 <main>
-  <% if (notice) { %><div class="notice" role="status"><%= notice %></div><% } %>
+  <% if (flash?.success?.length) { %>
+    <div class="notice" role="status"><%= flash.success[0] %></div>
+  <% } %>
+  <% if (flash?.error?.length) { %>
+    <div class="notice notice-error" role="alert"><%= flash.error[0] %></div>
+  <% } %>

@@ -1,11 +1,14 @@
 <article class="product-card">
-  <a class="product-image" href="/products/<%= product.slug %>">
+  <a class="product-image" href="/products/<%= product.id %>">
     <img src="<%= product.image || '/images/jacket-placeholder.svg' %>" alt="<%= product.name %>" loading="lazy">
-    <% if (product.featured) { %><span class="product-tag">Staff pick</span><% } %>
   </a>
   <div class="product-copy">
-    <p class="eyebrow"><%= product.category?.name || 'Leather goods' %></p>
-    <a class="product-name" href="/products/<%= product.slug %>"><%= product.name %></a>
-    <span class="price">$<%= Number(product.price).toFixed(2) %></span>
+    <p class="eyebrow"><%= product.category %></p>
+    <a class="product-name" href="/products/<%= product.id %>"><%= product.name %></a>
+    <span class="price">Rs. <%= Number(product.price).toFixed(2) %></span>
   </div>
+  <form action="/cart/add/<%= product.id %>" method="post" class="card-add-form">
+    <input type="hidden" name="quantity" value="1">
+    <button class="text-link" type="submit">Add to cart</button>
+  </form>
 </article>

@@ -1,0 +1,33 @@
+<%- include('partials/header', { title }) %>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow light">A little less ordinary</p>
+    <h1>Leather,<br>made for the<br><em>long way.</em></h1>
+    <p>Honest materials. Timeless shapes. Jackets that gather stories with every wear.</p>
+    <a class="button button-light" href="#collection">Explore the collection <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="hero-art" aria-label="Leather jacket illustration">
+    <div class="hero-orbit"></div>
+    <img src="/images/jacket-placeholder.svg" alt="Illustration of a leather jacket">
+    <span class="hero-note">BUILT TO<br>OUTLAST TRENDS</span>
+  </div>
+</section>
+<section class="section intro-row">
+  <div><p class="eyebrow">The Hide & Heritage way</p><h2>Good leather<br>gets better with time.</h2></div>
+  <p>Thoughtful details, a comfortable fit and pieces you’ll reach for year after year. Find the jacket that feels like yours.</p>
+</section>
+<section class="section" id="collection">
+  <div class="section-heading">
+    <div><p class="eyebrow">Made to move with you</p><h2>The collection</h2></div>
+  </div>
+  <% if (!products.length) { %>
+    <p class="empty-state">No products available</p>
+  <% } else { %>
+    <div class="product-grid">
+      <% products.forEach((product) => { %>
+        <%- include('partials/product-card', { product }) %>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>
