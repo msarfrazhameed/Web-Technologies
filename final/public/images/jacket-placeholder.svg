@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 680" role="img" aria-labelledby="title desc">
+  <title id="title">Leather jacket placeholder</title><desc id="desc">A simple drawn leather jacket icon on a warm background</desc>
+  <rect width="600" height="680" fill="#e8dfd2"/><circle cx="300" cy="300" r="206" fill="#d6c8b6"/>
+  <path d="m217 155 83 46 83-46 79 64 64 139-84 40-32-73v199H190V325l-32 73-84-40 64-139z" fill="#53382b" stroke="#30231e" stroke-width="10" stroke-linejoin="round"/>
+  <path d="m300 201-30 117 30 32 30-32-30-117m-83-46 54 163-31 160m113-323-54 163 31 160M300 350v174" fill="none" stroke="#b58b65" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m226 400 46 14m102-14-46 14M165 247l-47 106m317-106 47 106" fill="none" stroke="#d0ae88" stroke-width="8" stroke-linecap="round"/>
+  <text x="300" y="610" text-anchor="middle" fill="#675347" font-family="Georgia,serif" font-size="20" letter-spacing="5">ADD YOUR IMAGE</text>
+</svg>

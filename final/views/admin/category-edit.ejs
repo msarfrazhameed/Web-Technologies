@@ -1,0 +1,5 @@
+<%- include('partials/top', { title }) %>
+<p class="admin-eyebrow">ORGANIZE THE RANGE</p><h1>Edit category</h1><p class="admin-subtitle">Changes are reflected across the storefront.</p>
+<% if (error) { %><p class="admin-error"><%= error %></p><% } %>
+<section class="admin-panel narrow-panel"><form class="admin-form" method="post" action="/admin/categories/<%= category.id %>/update"><label>Category name<input name="name" maxlength="60" required value="<%= category.name %>"></label><label>Description<input name="description" maxlength="240" value="<%= category.description %>"></label><button class="admin-button" type="submit">Save category</button><a href="/admin/categories">Cancel</a></form></section>
+<%- include('partials/bottom') %>

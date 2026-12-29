@@ -1,0 +1,7 @@
+<%- include('partials/header', { title }) %>
+<section class="page-heading"><p class="eyebrow">The good stuff</p><h1>Your <em>orders.</em></h1></section>
+<section class="section">
+  <% if (!orders.length) { %><p class="empty-state">No orders just yet. <a href="/shop">Find your jacket</a>.</p><% } %>
+  <div class="order-list"><% orders.forEach((order) => { %><article class="order-card"><div><p class="eyebrow">Order <%= order.id.slice(-6).toUpperCase() %> · <%= new Date(order.createdAt).toLocaleDateString() %></p><h2><%= order.items.map((item) => `${item.quantity} × ${item.name}`).join(', ') %></h2><p><%= order.shippingAddress %></p></div><div><span class="status"><%= order.status %></span><strong>$<%= order.total.toFixed(2) %></strong></div></article><% }) %></div>
+</section>
+<%- include('partials/footer') %>

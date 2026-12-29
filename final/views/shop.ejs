@@ -1,0 +1,26 @@
+<%- include('partials/header', { title }) %>
+<section class="page-heading">
+  <p class="eyebrow">The collection</p><h1>Find your <em>forever</em> jacket.</h1>
+  <p>Distinctive leather staples, chosen for the years ahead.</p>
+</section>
+<section class="section shop-layout">
+  <aside class="filters">
+    <form action="/shop" method="get" class="search-form">
+      <label for="q">Search the collection</label>
+      <input id="q" name="q" value="<%= query.q || '' %>" placeholder="Try “moto”">
+      <% if (query.category) { %><input type="hidden" name="category" value="<%= query.category %>"><% } %>
+      <button class="button button-dark" type="submit">Search</button>
+    </form>
+    <h3>Categories</h3><a class="filter-link" href="/shop">All jackets</a>
+    <% categories.forEach((category) => { %><a class="filter-link" href="/shop?category=<%= category.slug %>"><%= category.name %></a><% }) %>
+  </aside>
+  <div class="shop-results">
+    <div class="results-meta"><span><%= products.length %> pieces on this page</span><% if (query.q) { %><span>Search: “<%= query.q %>”</span><% } %></div>
+    <div class="product-grid">
+      <% if (!products.length) { %><p class="empty-state">No jackets match those filters. Try another search.</p><% } %>
+      <% products.forEach((product) => { %><%- include('partials/product-card', { product }) %><% }) %>
+    </div>
+    <% if (pages > 1) { %><nav class="pagination" aria-label="Pagination"><% for (let number = 1; number <= pages; number += 1) { %><a class="<%= number === page ? 'current' : '' %>" href="/shop?<%= new URLSearchParams({ ...query, page: number }).toString() %>"><%= number %></a><% } %></nav><% } %>
+  </div>
+</section>
+<%- include('partials/footer') %>
